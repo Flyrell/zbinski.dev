@@ -354,7 +354,7 @@
     function renderProgress() {
         $('#prog-n').textContent = visited.length;
         $('#prog-n2').textContent = visited.length;
-        $('#prog-bar').style.width = (visited.length / 7 * 100) + '%';
+        $('#prog-bar').style.width = (visited.length / SECTIONS.length * 100) + '%';
         $$('.mi').forEach(function (m) { m.classList.toggle('is-visited', visited.indexOf(m.dataset.zone) >= 0); });
         $('#secret-n').textContent = secrets.length;
         $('#secret-dots').innerHTML = ['dog', 'coffee', 'lights', 'arcade'].map(function (s) { return '<i class="' + (secrets.indexOf(s) >= 0 ? 'on' : '') + '"></i>'; }).join('');
@@ -367,8 +367,8 @@
         S.discover();
         var z = Z[id];
         pop(z.anchor[0], z.anchor[1], z.anchor[2], 'star', 8);
-        toast('<b>Discovered:</b> ' + z.label + ' <span class="toast-n">' + visited.length + '/7</span>', 'ok');
-        if (visited.length === 7) setTimeout(celebrate, 900);
+        toast('<b>Discovered:</b> ' + z.label + ' <span class="toast-n">' + visited.length + '/' + SECTIONS.length + '</span>', 'ok');
+        if (visited.length === SECTIONS.length) setTimeout(celebrate, 900);
         if (visited.length >= 2) $('#hint').classList.add('is-gone');
     }
     function secret(id) {
@@ -385,7 +385,7 @@
         Act.setPose('dance');
         setTimeout(function () { if (ch.pose === 'dance') Act.setPose(current && Z[current].pose ? Z[current].pose : 'stand'); }, 3600);
         say('You saw everything. Thank you!', 3600);
-        var d = toast('<b>All 7 places visited.</b> Thanks for exploring! <a class="toast-btn" href="assets/CV.pdf" download>Download CV</a>', 'win', 9000);
+        var d = toast('<b>All 8 places visited.</b> Thanks for exploring! <a class="toast-btn" href="assets/CV.pdf" download>Download CV</a>', 'win', 9000);
         confetti();
     }
     function confetti() {
@@ -757,7 +757,7 @@
             busy = t + 30; kick();
             return;
         }
-        if (/^[1-7]$/.test(e.key)) { visit(SECTIONS[+e.key - 1], 'key'); }
+        if (/^[1-8]$/.test(e.key)) { visit(SECTIONS[+e.key - 1], 'key'); }
     });
     document.addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = 0; });
     window.addEventListener('blur', function () { keys = {}; });

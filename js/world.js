@@ -16,10 +16,11 @@
     var DOOR = { x0: 4.1, x1: 5.3, h: 2.7 };
 
     // zone ids used by the shader highlight and by picking
-    var Z = { career: 1, freelance: 2, opensource: 3, upcoming: 4, blog: 5, cv: 6, contact: 7, dog: 8, coffee: 9, lights: 10, arcade: 11, window: 12, plant: 13 };
+    var Z = { career: 1, freelance: 2, opensource: 3, upcoming: 4, blog: 5, cv: 6, contact: 7, dog: 8, coffee: 9, lights: 10, arcade: 11, window: 12, plant: 13, ai: 14 };
 
     var ZONES = [
         { id: 'career', n: Z.career, label: 'Career', flavour: 'The desk', anchor: [-1.95, 2.75, -4.5], at: [-1.95, -2.55], face: Math.PI, pose: 'type', seat: [-1.95, -3.3], box: [-3.5, 0, -5, -0.2, 2.3, -3.0] },
+        { id: 'ai', n: Z.ai, label: 'AI', flavour: 'The robot corner', anchor: [-2.0, 1.75, 3.9], at: [-0.85, 3.85], face: -Math.PI / 2, pose: 'point', box: [-3.5, 0, 3.3, -1.5, 1.7, 4.8] },
         { id: 'freelance', n: Z.freelance, label: 'Freelance projects', flavour: 'Pinboard & drafting table', anchor: [-5.85, 3.65, 0.5], at: [-3.75, 0.45], face: -Math.PI / 2, pose: 'point', box: [-6, 0, -0.9, -4.2, 3.4, 1.9] },
         { id: 'opensource', n: Z.opensource, label: 'Open source', flavour: 'Server rack & cartridge shelf', anchor: [2.15, 2.85, -4.7], at: [2.15, -3.65], face: Math.PI, pose: 'reach', box: [0.7, 0, -5, 3.6, 2.8, -4.1] },
         { id: 'upcoming', n: Z.upcoming, label: 'Upcoming', flavour: 'The workbench', anchor: [3.4, 2.05, 2.2], at: [3.5, 1.05], face: 0, pose: 'tinker', box: [2.3, 0, 1.7, 4.7, 1.8, 2.7] },
@@ -53,7 +54,9 @@
         [5.2, 1.1, 5.9, 1.8],        // fig
         [4.35, 3.55, 5.45, 4.65],    // beanbag
         [5.55, -4.85, 5.95, -4.35],  // coat rack
-        [-4.4, 1.45, -3.95, 1.9]     // stool
+        [-4.4, 1.45, -3.95, 1.9],    // stool
+        [-2.5, 3.4, -1.5, 4.4],      // robot on its charging pad
+        [-3.45, 4.2, -2.55, 4.75]    // prototype board
     ];
 
     var seedN = 0;
@@ -740,6 +743,44 @@
         g.set({ col: '#8a5a8a', mat: 10 }).cyl(0.9, 0.012, 1.0, 0.45, 0.14, 14, { capCol: '#b88ab8', capMat: 10 });
         g.set({ col: '#e9dcc0', mat: 10 }).cyl(0.9, 0.1, 1.0, 0.33, 0.06, 14, { capCol: '#f2e6cf' });
         g.set({ mat: 0 });
+
+        /* ===== AI: a small helper robot on its charging pad, next to a board of prototypes ===== */
+        nextSeed(g, 0.61); zoneOf(g, Z.ai);
+        // charging pad
+        g.set({ col: '#2a2733', mat: 0 }).cyl(-2.0, 0.012, 3.9, 0.46, 0.05, 14, { capCol: '#34303f' });
+        g.set({ col: '#6fe0c0', emi: 1.6 }).cyl(-2.0, 0.063, 3.9, 0.36, 0.008, 14, { capCol: '#6fe0c0' });
+        g.set({ col: '#2a2733', emi: 0 }).cyl(-2.0, 0.072, 3.9, 0.3, 0.008, 14, { capCol: '#34303f' });
+        // the robot, turned to face the room and the camera
+        g.push().t(-2.0, 0.08, 3.9).ry(Math.PI / 4);
+        g.set({ col: '#35313f' }).bx(-0.2, 0, -0.16, -0.06, 0.14, 0.18).bx(0.06, 0, -0.16, 0.2, 0.14, 0.18);          // feet
+        g.set({ col: '#e9e3d6' }).bx(-0.22, 0.14, -0.17, 0.22, 0.62, 0.17);                                              // body
+        g.set({ col: '#c9c1b0' }).bx(-0.221, 0.14, -0.171, 0.221, 0.2, 0.171);                                            // waist band
+        g.set({ col: '#35313f' }).bx(-0.13, 0.3, 0.17, 0.13, 0.5, 0.18);                                                  // chest panel
+        g.set({ col: '#f5a742', emi: 1.8 }).bx(-0.09, 0.42, 0.18, -0.03, 0.46, 0.185);
+        g.set({ col: '#6fe0c0', emi: 1.8 }).bx(0.0, 0.42, 0.18, 0.09, 0.46, 0.185).bx(-0.09, 0.34, 0.18, 0.05, 0.37, 0.185);
+        g.set({ col: '#d8553f', emi: 0 }).bx(-0.3, 0.3, -0.07, -0.225, 0.58, 0.07).bx(0.225, 0.3, -0.07, 0.3, 0.58, 0.07); // arms
+        g.set({ col: '#35313f' }).bx(-0.07, 0.62, -0.07, 0.07, 0.68, 0.07);                                               // neck
+        g.set({ col: '#e9e3d6' }).bx(-0.28, 0.68, -0.2, 0.28, 1.06, 0.2);                                                 // head
+        g.set({ col: '#1c1826' }).bx(-0.22, 0.75, 0.2, 0.22, 1.0, 0.21);                                                  // face screen
+        g.set({ col: '#6fe0c0', emi: 2.4 }).bx(-0.14, 0.86, 0.21, -0.06, 0.95, 0.215).bx(0.06, 0.86, 0.21, 0.14, 0.95, 0.215); // eyes
+        g.set({ col: '#6fe0c0', emi: 1.6 }).bx(-0.07, 0.79, 0.21, 0.07, 0.81, 0.215);                                     // smile
+        g.set({ col: '#35313f', emi: 0 }).bx(-0.3, 0.8, -0.06, -0.28, 0.94, 0.06).bx(0.28, 0.8, -0.06, 0.3, 0.94, 0.06);  // ear caps
+        g.bx(-0.012, 1.06, -0.012, 0.012, 1.24, 0.012);                                                                   // antenna
+        g.set({ col: '#f5a742', emi: 2.4 }).sph(0, 1.27, 0, 0.045, 6);
+        g.set({ emi: 0 });
+        g.pop();
+        fx.glow(-2.0, 0.9, 3.9, 1.2, [0.35, 0.9, 0.75], 0.45, 0);
+        // easel board with prototype cards and one flow line between them
+        g.push().t(-3.0, 0, 4.45).ry(0.5);
+        g.set({ col: '#6b4a34' }).bx(-0.4, 0, -0.03, -0.36, 1.5, 0.01).bx(0.36, 0, -0.03, 0.4, 1.5, 0.01).bx(-0.02, 0, -0.32, 0.02, 1.2, -0.28);
+        g.set({ col: '#f0e6d2' }).bx(-0.46, 0.62, 0.01, 0.46, 1.46, 0.04);
+        g.set({ col: '#f5a742' }).bx(-0.38, 1.12, 0.04, -0.12, 1.36, 0.05);
+        g.set({ col: '#6fe0c0' }).bx(-0.02, 1.12, 0.04, 0.24, 1.36, 0.05);
+        g.set({ col: '#ff8fa3' }).bx(-0.2, 0.74, 0.04, 0.06, 0.98, 0.05);
+        g.set({ col: '#7f9cf5' }).bx(0.16, 0.74, 0.04, 0.4, 0.98, 0.05);
+        g.set({ col: '#211c2b' }).bx(-0.12, 1.23, 0.04, -0.02, 1.25, 0.046).bx(0.06, 0.85, 0.04, 0.16, 0.87, 0.046).bx(-0.08, 0.98, 0.04, -0.06, 1.12, 0.046);
+        g.pop();
+        zoneOf(g, 0);
 
         /* ===== beanbag + crate of records in the front corner ===== */
         nextSeed(g, 0.93);

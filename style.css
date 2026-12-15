@@ -137,12 +137,12 @@ kbd {
 .menu-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px 10px; background: var(--cream); color: var(--text); }
 .menu-title { margin: 0; font: 800 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .menu-progress { margin: 0; font: 600 12px/1 var(--mono); }
-/* seven notches, one per place */
+/* eight notches, one per place */
 .progress { position: relative; height: 8px; margin: 10px 14px 8px; background: var(--ink-2); }
 .progress i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .3s linear; }
 .progress::after {
     content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 3px), var(--ink) calc(100% / 7 - 3px) calc(100% / 7));
+    background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 8 - 3px), var(--ink) calc(100% / 8 - 3px) calc(100% / 8));
 }
 .menu-list { list-style: none; margin: 0; padding: 0 6px; display: grid; gap: 2px; }
 .mi {
@@ -294,6 +294,18 @@ kbd {
 .job-date { margin: 0 0 4px; font: 600 12.5px/1.4 var(--mono); color: var(--red); }
 .job p { margin: 0 0 10px; font-size: 16px; line-height: 1.68; color: var(--text-2); }
 .at { font-weight: 500; color: var(--text-2); }
+.note { margin: -8px 0 22px; font-size: 16px; line-height: 1.65; color: var(--text-2); }
+.pts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.pts li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.55; color: var(--text-2); max-width: 66ch; }
+.pts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--red); }
+.pts b { color: var(--text); }
+.sub { margin: 28px 0 10px !important; font: 700 12px/1 var(--mono) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--red) !important; }
+.kv { margin: 0 0 6px; display: grid; gap: 6px; }
+.kv div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 11px 14px; background: var(--paper-2); clip-path: var(--px3); }
+.kv dt { font: 700 13.5px/1.45 var(--sans); color: var(--text); }
+.kv dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.sec > p:not([class]) { font-size: 16.5px; line-height: 1.7; color: var(--text-2); margin: 0 0 18px; }
+.cards + .cards, .card + .cards { margin-top: 12px; }
 .tags-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .tags-list li { font: 600 11.5px/1 var(--mono); padding: 6px 8px; background: var(--text); color: var(--cream); }
 
@@ -449,6 +461,7 @@ kbd {
     .post p { font-size: 16.5px; }
     .post h3 { font-size: 20px; }
     .cv-card { flex-direction: column; }
+    .kv div { grid-template-columns: 1fr; gap: 2px; }
     .tag-in { font-size: 11px; padding: 6px 8px 6px 7px; gap: 6px; }
     .tag-dot { width: 6px; height: 6px; }
     .tag-mini .tag-in { font-size: 9.5px; padding: 5px 7px 5px 6px; }
